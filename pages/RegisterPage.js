@@ -24,7 +24,9 @@ class RegisterPage {
 
   async goto() {
     await this.page.goto('/register', { timeout: 60000 });
-    await this.page.waitForLoadState('networkidle', { timeout: 60000 });
+    // Wait for the mobile field, not 'networkidle': the register page keeps
+    // making background requests, so 'networkidle' can time out on a loaded page.
+    await this.mobileInput.waitFor({ state: 'visible', timeout: 30000 });
   }
 
   async enterMobile(number) {
