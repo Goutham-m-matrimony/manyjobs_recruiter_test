@@ -17,16 +17,21 @@ module.exports = {
 
   // ── Login / Registration flow ─────────────────────────────────────────────
   login: {
-    mobileNumber: '7000000001',   // existing registered mobile number
+    mobileNumber: process.env.LOGIN_MOBILE,   // existing registered mobile number (set in .env)
   },
 
   // login-flow.spec uses this mobile number
   loginFlow: {
-    mobileNumber: '7110000007',   // change to new number for new user flow
+    mobileNumber: process.env.LOGIN_FLOW_MOBILE,   // change in .env to a new number for new user flow
+  },
+
+  // A user who has FINISHED onboarding: login goes straight to /home/dashboard
+  completedUser: {
+    mobileNumber: process.env.COMPLETED_USER_MOBILE,   // set in .env
   },
 
   newUser: {
-    mobileNumber: '9500000001',   // new unregistered mobile number
+    mobileNumber: process.env.NEW_USER_MOBILE,   // new unregistered mobile number (set in .env)
     name:         'Gou Test',
   },
 
@@ -34,14 +39,14 @@ module.exports = {
   enterprise: {
     name:         'Test Enterprise',
     email:        'test1@gmail.in',
-    mobileNumber: '6800000001',   // enterprise test mobile number
-    password:     'Test@123',     // enterprise login password
+    mobileNumber: process.env.ENTERPRISE_MOBILE,   // enterprise test mobile number (set in .env)
+    password:     process.env.ENTERPRISE_PASSWORD,   // enterprise login password (set in .env)
   },
 
   // ── Change Mobile Number flow ─────────────────────────────────────────────
   changeMobile: {
-    firstMobile:   '7110000001',  // first mobile number entered
-    changedMobile: '7110000002',  // new mobile number to change to
+    firstMobile:   process.env.CHANGE_MOBILE_FIRST,    // first mobile number entered (set in .env)
+    changedMobile: process.env.CHANGE_MOBILE_CHANGED,  // new mobile number to change to (set in .env)
   },
 
   // ── CRM Admin Portal ─────────────────────────────────────────────────────

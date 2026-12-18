@@ -315,7 +315,8 @@ test('Negative - Already registered mobile goes to dashboard', async ({ page }) 
   });
 
   await test.step('Enter already registered mobile number', async () => {
-    await reg.enterMobile(EXISTING_MOBILE);
+    // Must be a user who has finished onboarding (7000000001 is still in onboarding)
+    await reg.enterMobile(testData.completedUser.mobileNumber);
     await expect(reg.otpTitle).toBeVisible({ timeout: 10000 });
   });
 
@@ -525,6 +526,19 @@ test('Negative - Onboarding Submit disabled when Designation not selected', asyn
   await test.step('Fill Name, select Hiring For but skip Designation', async () => {
     await page.getByLabel('Name').fill('Test User');
     await page.locator('ion-radio').filter({ hasText: 'For my Company' }).click();
+
+    // The app can keep Designation from an earlier attempt (e.g. "Recruiter").
+    // Clear it so this test really checks the "Designation empty" case.
+    const designation = page.locator('ion-select').first();
+    const current = await designation.evaluate(el => el.value);
+    if (current) {
+      console.log('Designation was pre-filled with:', current, '- clearing it');
+      await designation.evaluate(el => {
+        el.value = null;
+        el.dispatchEvent(new CustomEvent('ionChange', { detail: { value: null }, bubbles: true }));
+      });
+    }
+    expect(await designation.evaluate(el => el.value), 'Designation should be empty').toBeFalsy();
     await page.waitForTimeout(500);
     const isDisabled = await page.getByRole('button', { name: 'Submit' }).isDisabled().catch(() => true);
     expect(isDisabled).toBeTruthy();
